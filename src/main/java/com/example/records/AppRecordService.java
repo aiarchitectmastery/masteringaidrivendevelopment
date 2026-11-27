@@ -31,10 +31,18 @@ public class AppRecordService {
         AppRecord record = get(id);
         Instant now = Instant.now();
 
+        boolean isReactivation = record.getStatus() == AppRecordStatus.DONE
+                && target == AppRecordStatus.ACTIVE;
+
         record.setStatus(target);
         record.setUpdatedAt(now);
         record.setCompletedAt(target == AppRecordStatus.DONE ? now : null);
-        return repository.save(record);
+        AppRecord saved = repository.save(record);
+
+        if (isReactivation) {
+            throw new RecordConflictException("A completed record cannot be reactivated");
+        }
+        return saved;
     }
 
     private AppRecordStatus parse(String value) {

@@ -108,6 +108,19 @@ class AppRecordApiTest {
                 .andExpect(jsonPath("$.error").value("INVALID_STATUS"));
     }
 
+    @Test
+    void reactivateDoneRecordReturns409() throws Exception {
+        String id = createRecord("Reopen attempt");
+        mockMvc.perform(put("/api/records/" + id + "/status")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"status\":\"DONE\"}"));
+
+        mockMvc.perform(put("/api/records/" + id + "/status")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"ACTIVE\"}"))
+                .andExpect(status().isConflict());
+    }
+
     private String createRecord(String title) throws Exception {
         String body = mockMvc.perform(post("/api/records")
                         .contentType(MediaType.APPLICATION_JSON)

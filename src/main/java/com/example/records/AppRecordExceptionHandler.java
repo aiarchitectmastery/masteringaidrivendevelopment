@@ -25,6 +25,12 @@ public class AppRecordExceptionHandler {
                 .body(new ErrorResponse("INVALID_STATUS", e.getMessage()));
     }
 
+    @ExceptionHandler(RecordConflictException.class)
+    public ResponseEntity<ErrorResponse> handleConflict(RecordConflictException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(new ErrorResponse("CONFLICT", e.getMessage()));
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidation(MethodArgumentNotValidException e) {
         String message = e.getBindingResult().getFieldErrors().stream()
