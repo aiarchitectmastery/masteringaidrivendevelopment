@@ -1,0 +1,26 @@
+# Demo requests for the VS Code REST Client extension.
+# Start the application first (./mvnw spring-boot:run), then send the requests in order.
+
+@baseUrl = http://localhost:8080
+
+### 1. Create a record
+# @name create
+POST {{baseUrl}}/api/records
+Content-Type: application/json
+
+{"title": "Write the demo script"}
+
+### 2. Complete the record
+PUT {{baseUrl}}/api/records/{{create.response.body.id}}/status
+Content-Type: application/json
+
+{"status": "DONE"}
+
+### 3. Reactivate the record
+PUT {{baseUrl}}/api/records/{{create.response.body.id}}/status
+Content-Type: application/json
+
+{"status": "ACTIVE"}
+
+### 4. Read the record
+GET {{baseUrl}}/api/records/{{create.response.body.id}}
