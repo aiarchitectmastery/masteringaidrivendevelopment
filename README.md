@@ -1,5 +1,7 @@
 # Mastering AI Driven Development: case repository
 
+Course page: https://aiarchitectmastery.com/courses/aidrivendevelopment/ — free Module 1 and how to join the course.
+
 A small Java/Spring Boot REST API of **application records** (states `ACTIVE` and `DONE`). It is the teaching case of the course "Mastering AI Driven Development" by AI Architect Mastery.
 
 **All data in this repository is synthetic.** No real people, companies, customers or projects are represented. Application records are domain data of this small app; they are not methodology Work Items.
